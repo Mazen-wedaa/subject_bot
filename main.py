@@ -1,3 +1,4 @@
+import os
 import logging
 import requests
 from io import BytesIO
@@ -10,7 +11,9 @@ from telegram.ext import (
 )
 
 # Bot configuration
-BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN environment variable is required")
 SUPABASE_BASE_URL = "https://YOUR_SUPABASE_URL.supabase.co/storage/v1/object/public/lectures"
 
 # Subject configuration
